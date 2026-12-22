@@ -29,8 +29,10 @@
 
   /* Abre o WhatsApp com a mensagem pronta */
   const WHATSAPP = '5527992249680';
+  // Vai no fim de toda mensagem: quem recebe sabe de qual site veio, e quem envia sabe com quem está falando.
+  const WHATSAPP_ORIGIN = '\n\n(Enviado pelo site da Veio, criado pela ClickFocus)';
   function openDemo(message) {
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message + WHATSAPP_ORIGIN), '_blank', 'noopener');
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-wa]');
@@ -95,7 +97,7 @@
     if (v('notes')) lines.push('• Detalhes: ' + v('notes'));
     return { text: lines.join('\n'), ok: rooms.length > 0 && !!v('name') };
   }
-  const update = () => { preview.textContent = build().text; if (build().ok) err.hidden = true; };
+  const update = () => { preview.textContent = build().text + WHATSAPP_ORIGIN; if (build().ok) err.hidden = true; };
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', e => {
